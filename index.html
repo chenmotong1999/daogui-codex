@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b2141f'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='40' text-anchor='middle' fill='%23f6e9cf'%3E%E8%AF%A1%3C/text%3E%3C/svg%3E">
+<title>道诡异仙 · 图鉴 | 心素残卷</title>
+<meta name="description" content="《道诡异仙》同人图鉴：人物、司命、邪祟、器物、门派与秘闻。含「李火旺 · 半面相」动态开机与现世／诡异双重视角。">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/boot.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="theme-dao is-booting">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+
+<!-- ============================ 开机 · 请神 ============================ -->
+<div id="boot" class="boot" aria-label="开机动画">
+  <div class="boot__bg" aria-hidden="true"></div>
+  <div class="boot__grid" aria-hidden="true"></div>
+
+  <div class="boot__corners" aria-hidden="true">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  </div>
+
+  <div class="boot__hud" aria-hidden="true">
+    <span>大傩 · 监天司</span>
+    <span>残卷 · 零一一</span>
+  </div>
+
+  <div class="boot__stage">
+    <div class="boot__portrait" id="bootPortrait"></div>
+
+    <div class="boot__log">
+      <div class="boot__log-lines" id="bootLog"></div>
+      <div class="boot__bar"><i id="bootBar"></i><b id="bootPct">00%</b></div>
+    </div>
+
+    <div class="boot__big" aria-hidden="true">疯</div>
+    <div class="boot__warn" id="bootWarn">
+      <b>观测者已疯</b>
+      <span>他分不清。你也分不清。</span>
+    </div>
+  </div>
+
+  <div class="boot__title">
+    <b>道诡异仙</b><span>图鉴</span>
+    <i>DAO GUI YI XIAN · CODEX</i>
+  </div>
+
+  <div class="boot__strips" id="strips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="boot__flash" id="bootFlash" aria-hidden="true"></div>
+  <div class="boot__noise" aria-hidden="true"></div>
+
+  <button class="boot__skip" id="skipBtn" type="button" tabindex="-1">跳过 · SKIP</button>
+
+  <div class="gate" id="gate">
+    <button class="gate__coin" id="gateCoin" type="button" aria-label="触碰铜钱，入梦">
+      <span class="gate__coin-face">
+        <i class="gate__hole"></i>
+        <em class="gate__glyph">梦</em>
+      </span>
+      <span class="gate__ring"></span>
+    </button>
+    <p class="gate__hint">触 铜 钱 · 入 梦</p>
+    <div class="gate__actions">
+      <button class="btn btn--primary" id="startSound" type="button">以 声 入 梦</button>
+      <button class="btn btn--ghost" id="startMute" type="button">静 默 入 梦</button>
+    </div>
+    <p class="gate__note">含频闪与音效 · 建议佩戴耳机 · 随时可跳过</p>
+  </div>
+</div>
+
+<!-- ============================== 主站 ============================== -->
+<div class="app" id="app">
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到卷首">
+      <span class="brand__seal">诡</span>
+      <span class="brand__text">
+        <b>道诡图鉴</b>
+        <i>DAOGUIYIXIAN · CODEX</i>
+      </span>
+    </a>
+    <div class="topbar__tools">
+      <button class="tool" id="themeBtn" type="button" aria-label="切换现世／诡异视角">
+        <span class="tool__icon" id="themeIcon">◎</span>
+        <span class="tool__label" id="themeLabel">入现世</span>
+      </button>
+      <button class="tool" id="soundBtn" type="button" aria-label="开启或关闭声音">
+        <span class="tool__icon" id="soundIcon">◌</span>
+        <span class="tool__label" id="soundLabel">声</span>
+      </button>
+      <button class="tool tool--icon" id="searchJump" type="button" aria-label="检索">
+        <span class="tool__icon">⌕</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 卷首 -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="kicker">
+          <span class="dao-label">大傩 · 监天司 残卷 · 第十一版</span>
+          <span class="ward-label">白塔精神病院 · 长期观察病历 · 第 037 号</span>
+        </p>
+        <h1 class="hero__title"><span>道诡异仙</span><em>图鉴</em></h1>
+        <p class="hero__lede">
+          <span class="dao-label">诡异的天道，异常的仙佛。<br>是真，是假，陷入迷惘的李火旺无法分辨。</span>
+          <span class="ward-label">患者李火旺，男，二十岁。<br>自述可往返「两个世界」，并带回不属于此界的物件。</span>
+        </p>
+        <div class="hero__stats">
+          <div><b id="statTotal">—</b><span class="dao-label">收录条目</span><span class="ward-label">归档条目</span></div>
+          <div><b id="statSiming">—</b><span>司命</span></div>
+          <div><b id="statEvil">—</b><span>邪祟</span></div>
+        </div>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="randomBtn" type="button"><i class="btn__coin"></i>随 机 翻 阅</button>
+          <button class="btn btn--ghost" id="replayBtn" type="button">再 观 疯 癫</button>
+        </div>
+        <p class="hero__tip"><kbd>/</kbd> 检索　<kbd>Esc</kbd> 收卷　<kbd>←</kbd><kbd>→</kbd> 翻卷</p>
+      </div>
+
+      <div class="hero__art">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="hero__portrait" id="heroPortrait"></div>
+        <div class="hero__art-cap">
+          <b>李火旺</b><span>半面相</span><i>点击：入魔 / 还醒</i>
+        </div>
+        <div class="hero__stamp" aria-hidden="true">半</div>
+      </div>
+    </section>
+
+    <!-- 名录 -->
+    <section class="codex" id="codex">
+      <div class="codex__head">
+        <h2><span class="dao-label">残卷 · 名录</span><span class="ward-label">档案 · 索引</span></h2>
+        <p>
+          <span class="dao-label">凡所载者，皆已被此世看过一眼。慎阅。</span>
+          <span class="ward-label">以下条目均来自患者自述，未经证实，仅供临床参考。</span>
+        </p>
+      </div>
+
+      <div class="filters">
+        <div class="chips" id="chips" role="tablist" aria-label="类别筛选"></div>
+        <div class="filters__right">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="检索名讳 · 别名 · 标签" autocomplete="off" aria-label="检索条目">
+          </label>
+          <button class="mini" id="shuffleBtn" type="button" title="洗牌">↯ 洗牌</button>
+          <span class="count" id="count">—</span>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <b>查无此条</b>
+        <span>要么是你记错了，要么它不想被找到。</span>
+        <button class="mini" id="clearBtn" type="button">重 新 检 索</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__seal">道</div>
+      <div class="foot__text">
+        <p class="foot__title">道诡异仙 · 同人图鉴</p>
+        <p>原著名《道诡异仙》，作者 <b>狐尾的笔</b>。本站为非商业同人作品，人物与设定版权归原作者所有。</p>
+        <p class="foot__warn">若你觉得此处的一切都无比真实，请按医嘱服药。</p>
+      </div>
+      <div class="foot__meta">
+        <span>残卷 · 零一一</span>
+        <span>誊录于 丙午年</span>
+        <span>「真实」仅供参照</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- ============================== 详情 ============================== -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <article class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <header class="modal__head">
+      <span class="modal__kind">
+        <i class="dao-label">档案</i><i class="ward-label">病历</i>
+        <b>·</b><b id="mNo">000</b>
+        <em id="mCatTag">人物</em>
+      </span>
+      <button class="modal__close" data-close type="button">收 卷 ✕</button>
+    </header>
+
+    <div class="modal__body">
+      <aside class="modal__side">
+        <div class="modal__sigil" id="mSigil" aria-hidden="true"></div>
+        <div class="modal__meta">
+          <div class="row"><span class="dao-label">危险度</span><span class="ward-label">攻击风险</span><b id="mDanger" class="danger"></b></div>
+          <div class="row"><span class="dao-label">疯癫值</span><span class="ward-label">妄想指数</span><b id="mMad">0</b></div>
+          <div class="meter"><i id="mMadBar"></i></div>
+        </div>
+        <div class="modal__stamp" id="mStamp">已疯</div>
+      </aside>
+
+      <div class="modal__main">
+        <h3 id="mName">—</h3>
+        <p class="modal__alias" id="mAlias"></p>
+        <blockquote id="mQuote"></blockquote>
+
+        <div class="modal__section">
+          <h4><span class="dao-label">载录</span><span class="ward-label">患者自述</span></h4>
+          <p id="mLore"></p>
+        </div>
+        <div class="modal__section modal__section--reality">
+          <h4><span class="dao-label">现世旁注</span><span class="ward-label">临床诊断</span></h4>
+          <p id="mReality"></p>
+        </div>
+
+        <dl class="modal__fields" id="mFields"></dl>
+        <div class="modal__tags" id="mTags"></div>
+      </div>
+    </div>
+
+    <footer class="modal__foot">
+      <button class="mini" id="mPrev" type="button">← 上一卷</button>
+      <span class="modal__index" id="mIndex">—</span>
+      <button class="mini" id="mNext" type="button">下一卷 →</button>
+    </footer>
+  </article>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;background:#08070b;color:#d9cfbf;display:grid;place-items:center;font:16px/1.8 serif;z-index:9999;text-align:center;padding:24px">
+    此卷需启用 JavaScript 方能展开。<br>请勿相信你所见。
+  </div>
+</noscript>
+
+<script src="js/portrait.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sigil.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/atmo.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
